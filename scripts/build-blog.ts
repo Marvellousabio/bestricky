@@ -200,24 +200,32 @@ const main = () => {
   writeFileSync('./public/sitemap-blog.xml', sitemap);
   console.log('Generated sitemap-blog.xml');
 
-  // Update main sitemap index if it exists
-  try {
-    const mainSitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>https://bestricky.vercel.app/sitemap.xml</loc>
-    <lastmod>${new Date().toISOString()}</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://bestricky.vercel.app/sitemap-blog.xml</loc>
-    <lastmod>${new Date().toISOString()}</lastmod>
-  </sitemap>
-</sitemapindex>`;
-    writeFileSync('./public/sitemap.xml', mainSitemap);
-    console.log('Updated main sitemap index');
-  } catch (error) {
-    console.log('Main sitemap not found, skipping index update');
-  }
+  // Main sitemap: every site page (blog URLs live in sitemap-blog.xml, also listed in robots.txt)
+  const today = new Date().toISOString().split('T')[0];
+  const pages: [string, string][] = [
+    ['/', '1.0'],
+    ['/web-design-lagos', '0.9'],
+    ['/services', '0.9'],
+    ['/portfolio', '0.9'],
+    ['/about', '0.7'],
+    ['/contact', '0.8'],
+    ['/booking', '0.7'],
+    ['/blog', '0.8'],
+    ['/faq', '0.6'],
+    ['/privacy', '0.3'],
+    ['/terms', '0.3'],
+  ];
+  const mainSitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map(([p, pr]) => `  <url>
+    <loc>https://bestricky.vercel.app${p}</loc>
+    <lastmod>${today}</lastmod>
+    <priority>${pr}</priority>
+  </url>`).join('\n')}
+</urlset>
+`;
+  writeFileSync('./public/sitemap.xml', mainSitemap);
+  console.log('Generated sitemap.xml');
 
   console.log('Blog build complete!');
 };

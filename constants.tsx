@@ -420,9 +420,9 @@ export const PROJECTS = [
     impact: "Delivered a live MTN Nigeria Hackathon 2026 prototype demonstrating plan comparison and personalized AI guidance.",
     tech: ["Microsoft AI Foundry", "Semantic Kernel", "Recommendation engine"],
     liveUrl: "https://mtn-clarityai.vercel.app/",
-    image: "/assets/mtn_clarityAI.png",
+    image: "/assets/mtn_clarityAI.webp",
     imgWidth: 1600,
-    imgHeight: 900
+    imgHeight: 773
   },
   {
     id: "victor-osimhen",

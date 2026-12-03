@@ -51,6 +51,55 @@ export const Link: React.FC<{
 	);
 };
 
+const SITE_URL = "https://bestricky.vercel.app";
+
+const PAGE_SEO: Record<string, { title: string; description: string }> = {
+	"/": {
+		title: "Bestricky | Web Developer in Lagos - Digital Agency Nigeria",
+		description: "Bestricky Web Agency designs and builds fast, SEO-ready websites for businesses in Lagos, across Nigeria and internationally. Get a website that ranks and converts.",
+	},
+	"/web-design-lagos": {
+		title: "Web Design in Lagos | Affordable Business Websites | Bestricky",
+		description: "Professional web design in Lagos for businesses in Lekki, Ikeja, Victoria Island and beyond. Fast, mobile-first websites built to rank on Google.",
+	},
+	"/services": {
+		title: "Web Design & Development Services in Nigeria | Bestricky",
+		description: "Website design, e-commerce, web apps, SEO and branding services from Bestricky Web Agency, Lagos. Built with React and Next.js for speed and search.",
+	},
+	"/portfolio": {
+		title: "Portfolio & Case Studies | Websites Built by Bestricky",
+		description: "See websites built by Bestricky Web Agency, with real results: Krestova Leadership Search, DJ Cuppy, AuraEx, Benlytics and more.",
+	},
+	"/about": {
+		title: "About Bestricky | Web Design Agency in Lagos, Nigeria",
+		description: "Meet the team behind Bestricky Web Agency, a Lagos-based studio building high-performance websites for brands in Nigeria and worldwide.",
+	},
+	"/contact": {
+		title: "Contact Bestricky | Get a Website Quote in Lagos",
+		description: "Tell us about your project and get a website quote from Bestricky Web Agency. We reply fast.",
+	},
+	"/booking": {
+		title: "Book a Free Website Consultation | Bestricky",
+		description: "Book a free consultation with Bestricky Web Agency to plan your new website, redesign or SEO project.",
+	},
+	"/blog": {
+		title: "Web Design & SEO Blog for Nigerian Businesses | Bestricky",
+		description: "Practical guides on web design, SEO and growing online for businesses in Nigeria, from the Bestricky team.",
+	},
+	"/faq": {
+		title: "Website Design FAQs: Cost, Timelines & SEO | Bestricky",
+		description: "Answers to common questions about website cost in Nigeria, project timelines, hosting, SEO and support at Bestricky Web Agency.",
+	},
+	"/privacy": {
+		title: "Privacy Policy | Bestricky",
+		description: "How Bestricky Web Agency collects, uses and protects your personal information.",
+	},
+	"/terms": {
+		title: "Terms of Service | Bestricky",
+		description: "Terms of service for Bestricky Web Agency websites and services.",
+	},
+};
+
 const App: React.FC = () => {
   	const [currentPath, setCurrentPath] = useState(
   		window.location.pathname || "/",
@@ -113,6 +162,24 @@ const App: React.FC = () => {
  		};
  	}, []);
 
+  // Per-page SEO: title, description and canonical for each route
+  useEffect(() => {
+    const path = currentPath.replace(/\/+$/, "") || "/";
+    const meta = PAGE_SEO[path];
+    const setMeta = (selector: string, attr: string, value: string) => {
+      document.querySelector(selector)?.setAttribute(attr, value);
+    };
+    const url = `${SITE_URL}${path === "/" ? "/" : path}`;
+    setMeta('link[rel="canonical"]', "href", url);
+    setMeta('meta[property="og:url"]', "content", url);
+    if (meta) {
+      document.title = meta.title;
+      setMeta('meta[name="description"]', "content", meta.description);
+      setMeta('meta[property="og:title"]', "content", meta.title);
+      setMeta('meta[property="og:description"]', "content", meta.description);
+    }
+  }, [currentPath]);
+
   // Dynamic title and favicon change when user leaves the page
   useEffect(() => {
     const originalFavicon = document.querySelector<HTMLLinkElement>('link[rel*="icon"]')?.href || null;
@@ -132,10 +199,12 @@ const App: React.FC = () => {
 
     const getRandomAwayTitle = () => awayTitles[Math.floor(Math.random() * awayTitles.length)];
 
+    let titleBeforeAway = originalTitle;
     const handleVisibilityChange = () => {
       const faviconLink = document.querySelector<HTMLLinkElement>('link[rel*="icon"]');
-      
+
       if (document.hidden) {
+        titleBeforeAway = document.title;
         // User navigated away - show compelling favicon + random away title
         if (faviconLink) {
           faviconLink.href = awayFavicon;
@@ -146,7 +215,7 @@ const App: React.FC = () => {
         if (faviconLink && originalFavicon) {
           faviconLink.href = originalFavicon;
         }
-        document.title = originalTitle;
+        document.title = titleBeforeAway;
       }
     };
 
