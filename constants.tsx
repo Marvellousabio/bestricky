@@ -84,6 +84,37 @@ export const SERVICES = [
 // Projects
 export const PROJECTS = [
   {
+    id: "krestova",
+    title: "Krestova Leadership Search",
+    subtitle: "Executive search and career strategy firm",
+    category: "Professional Services",
+    description: "A discreet, premium website for an executive search and career strategy firm serving senior professionals and leaders across Technology, Banking, Healthcare, Energy and more.",
+    problem: "The firm needed a credible online presence that would earn the trust of senior executives, explain its services clearly, and be found on Google by professionals searching for career support.",
+    solution: "Designed and built a fast, SEO-first React site with pre-rendered pages, industry and service pages, career insights, a confidential profile-submission flow, and full privacy (NDPA / GDPR), terms and accessibility pages.",
+    heroRationale: "Lead with discretion and seniority. Executive candidates judge a firm on trust before anything else, so the opening establishes confidentiality and expertise before asking for any action.",
+    ctaRationale: "Keep 'Submit Your Profile' visible across the site, backed by a confidentiality promise right where people hesitate. Senior candidates act once they know their details stay private.",
+    designDecisions: [
+      {
+        decision: "Pre-render every page for search engines.",
+        rationale: "Static HTML for each route lets Google crawl and index the full site quickly, which drives steady organic growth."
+      },
+      {
+        decision: "Build dedicated industry and service pages.",
+        rationale: "Focused pages match the way executives search and give each specialism its own chance to rank."
+      },
+      {
+        decision: "Put confidentiality and data protection on every page.",
+        rationale: "A visible privacy promise and NDPA / GDPR compliance remove the biggest barrier for senior candidates sharing a CV."
+      }
+    ],
+    impact: "836 Google clicks and 2,040 impressions in the first 3 months, with a 41% click-through rate and an average position of 4.9. Daily clicks grew from almost zero to 80+.",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
+    liveUrl: "https://krestovaleadershipsearch.com/",
+    image: "/assets/krestova.webp",
+    imgWidth: 1200,
+    imgHeight: 630
+  },
+  {
     id: "auraex",
     title: "AuraEx",
     subtitle: "Influencer-brand connection platform",
