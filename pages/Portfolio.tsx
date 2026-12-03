@@ -419,6 +419,20 @@ const Portfolio: React.FC = () => {
                   >
                     <h4 className="font-bold text-blue-400 text-sm mb-3 uppercase tracking-wider">Reported Result</h4>
                     <p className="text-xl font-medium leading-relaxed">{project.impact}</p>
+                    {'resultsImage' in project && project.resultsImage && (
+                      <figure className="relative z-10 mt-6">
+                        <img
+                          src={project.resultsImage}
+                          alt={`Google Search Console performance for ${project.title}`}
+                          width={1400}
+                          height={510}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-auto rounded bg-white"
+                        />
+                        <figcaption className="mt-2 text-xs text-slate-400">Google Search Console, last 3 months</figcaption>
+                      </figure>
+                    )}
                     <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-blue-500/10 to-transparent" />
                   </motion.div>
                 </div>

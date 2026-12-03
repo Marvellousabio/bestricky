@@ -111,6 +111,7 @@ export const PROJECTS = [
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
     liveUrl: "https://krestovaleadershipsearch.com/",
     image: "/assets/krestova.webp",
+    resultsImage: "/assets/krestova-results.webp",
     imgWidth: 1200,
     imgHeight: 630
   },
