@@ -56,15 +56,15 @@ const SITE_URL = "https://bestricky.vercel.app";
 const PAGE_SEO: Record<string, { title: string; description: string }> = {
 	"/": {
 		title: "Bestricky | Web Developer in Lagos - Digital Agency Nigeria",
-		description: "Bestricky Web Agency designs and builds fast, SEO-ready websites for businesses in Lagos, across Nigeria and internationally. Get a website that ranks and converts.",
+		description: "Bestricky Web Agency designs and builds fast, SEO-ready websites and mobile apps for businesses in Lagos, across Nigeria and internationally. Get a website that ranks and converts.",
 	},
 	"/web-design-lagos": {
 		title: "Web Design in Lagos | Affordable Business Websites | Bestricky",
 		description: "Professional web design in Lagos for businesses in Lekki, Ikeja, Victoria Island and beyond. Fast, mobile-first websites built to rank on Google.",
 	},
 	"/services": {
-		title: "Web Design & Development Services in Nigeria | Bestricky",
-		description: "Website design, e-commerce, web apps, SEO and branding services from Bestricky Web Agency, Lagos. Built with React and Next.js for speed and search.",
+		title: "Web & Mobile App Development Services in Nigeria | Bestricky",
+		description: "Website design, mobile apps (iOS & Android), e-commerce, web apps, SEO and branding services from Bestricky Web Agency, Lagos. Built with React and Next.js for speed and search.",
 	},
 	"/portfolio": {
 		title: "Portfolio & Case Studies | Websites Built by Bestricky",

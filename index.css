@@ -321,3 +321,19 @@ input:focus, textarea:focus, button:focus {
   clip: auto;
   white-space: normal;
 }
+
+/* Homepage showcase strip: endless slow scroll, pauses on hover/focus */
+@keyframes showcase-marquee {
+	from { transform: translateX(0); }
+	to { transform: translateX(calc(-50% - 0.75rem)); }
+}
+.showcase-strip {
+	animation: showcase-marquee 70s linear infinite;
+}
+.showcase-strip:hover,
+.showcase-strip:focus-within {
+	animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+	.showcase-strip { animation: none; }
+}

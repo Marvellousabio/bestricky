@@ -143,7 +143,7 @@ const WebsitePreview: React.FC<{
   );
 };
 
-const FEATURED_PROJECT_IDS = ["djcuppy", "auraex", "benlytics", "construction", "ecommerce"];
+const FEATURED_PROJECT_IDS = ["krestova", "djcuppy", "auraex", "benlytics", "construction", "ecommerce"];
 const ADDITIONAL_PROJECT_IDS = ["necole-bitchie", "precision-apex", "mtn-clarity-ai", "victor-osimhen"];
 const SUPPORTING_OFFERS = [
   {

@@ -2,6 +2,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { PROJECTS, TESTIMONIALS, FAQS, generateSrcSet } from "../constants";
 import TeamGrid from "../components/TeamGrid";
+import ShowcaseStrip from "../components/ShowcaseStrip";
 import Hero, { Sculpture } from "../components/Hero";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -66,16 +67,8 @@ const Home: React.FC = () => {
 						<Sculpture dark />
 					</div>
 				</div>
-				<div className="relative h-[52vh] min-h-[340px] w-full overflow-hidden md:h-[80vh]">
-					<img
-						src="/assets/djcuppy.webp"
-						alt="Personal brand website for DJ Cuppy"
-						className="h-full w-full object-cover object-top"
-						loading="lazy"
-						decoding="async"
-					/>
-				</div>
 			</section>
+			<ShowcaseStrip />
 
 			{/* Client strip */}
 			<section className="border-b border-stone-200 bg-[#fbfaf7] py-10" aria-label="Selected clients">
