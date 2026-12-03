@@ -205,6 +205,8 @@ const main = () => {
   const pages: [string, string][] = [
     ['/', '1.0'],
     ['/web-design-lagos', '0.9'],
+    ['/web-developer-usa', '0.9'],
+    ['/web-developer-uk', '0.9'],
     ['/services', '0.9'],
     ['/portfolio', '0.9'],
     ['/about', '0.7'],

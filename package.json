@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && npm run build-blog",
+    "build": "npm run build-blog && vite build && tsx scripts/prerender-meta.ts",
     "preview": "vite preview",
     "optimize-images": "tsx scripts/optimize-images.ts",
     "build-blog": "tsx scripts/build-blog.ts"

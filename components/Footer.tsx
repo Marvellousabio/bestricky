@@ -62,6 +62,8 @@ const Footer: React.FC = () => {
       title: "Explore",
       links: [
         { label: "Web Design Lagos", to: "/web-design-lagos" },
+        { label: "Web Developer USA", to: "/web-developer-usa" },
+        { label: "Web Developer UK", to: "/web-developer-uk" },
         { label: "FAQ", to: "/faq" },
         { label: "Contact", to: "/contact" },
         { label: "Start a project", to: "/booking" },
